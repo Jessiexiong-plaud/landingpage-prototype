@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaud for Teams — General LP (v1, matched to sales v6)</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --mid:#6b6b6b; --line:#dcdcdc; --box:#eef2f9; --boxd:#dcdcdc;
+    --accent:#1F4E8C; --accent2:#C8372D; --accent-soft:#E8F0FB; --bg:#fff;
+    --green:#1a7f4b; --green-soft:#e6f4ec;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;}
+  .page{width:100%;background:var(--bg);}
+  .sec{padding:64px max(48px,calc((100vw - 1320px)/2));border-bottom:1px solid #eee;position:relative;}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 10px;}
+  h1{font-size:42px;line-height:1.08;margin:0 0 16px;letter-spacing:-.01em;}
+  h2{font-size:28px;margin:0 0 12px;letter-spacing:-.01em;}
+  h3{font-size:17px;margin:0 0 6px;}
+  p{margin:0 0 12px;}
+  .sub{color:var(--mid);font-size:15.5px;}
+  .ph{background:repeating-linear-gradient(45deg,#eef2f9,#eef2f9 12px,#e7ecf5 12px,#e7ecf5 24px);border:1px dashed #b9c4d6;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:#5b6b86;font-size:12.5px;padding:14px;}
+  .ph b{display:block;color:#33445f;font-size:13px;margin-bottom:3px;}
+  .ph code{font-size:11px;color:#7a8aa3;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:150px;background:var(--accent);color:#fff;padding:12px 24px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:none;cursor:pointer;text-align:center;}
+  .btn.primary{background:var(--accent2);}
+  .btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent);}
+  .btn.sm{min-height:38px;min-width:96px;padding:8px 16px;font-size:13px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px;}
+  .section-cta{justify-content:center;}
+  .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
+  .card .pad{padding:18px 20px;}
+  .card .ph{height:150px;border-radius:0;border:none;border-bottom:1px dashed #b9c4d6;}
+  .pill{display:inline-block;font-size:12.5px;background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:20px;font-weight:700;margin:0 6px 6px 0;}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px max(48px,calc((100vw - 1320px)/2));border-bottom:1px solid var(--line);font-size:13px;background:#fff;position:sticky;top:0;z-index:50;}
+  .logo{font-weight:800;letter-spacing:.04em;font-size:17px;color:var(--accent);}
+  .capgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px;}
+  .captile{text-align:center;}
+  .captile .ph{height:200px;border-radius:14px;margin-bottom:10px;}
+  .captile .lbl{font-weight:700;font-size:15px;}
+  .captile .desc{font-size:13px;color:var(--mid);margin-top:3px;}
+  .proof-mini-stats{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 0;}
+  .proof-mini-stat{font-size:13px;color:var(--mid);}
+  .proof-mini-stat b{display:block;color:var(--accent);font-size:22px;line-height:1.05;}
+  .soft-link{color:var(--accent);font-weight:700;text-decoration:none;}
+  .soft-link:hover{text-decoration:underline;text-underline-offset:3px;}
+  .note{font-size:12px;color:#9aa7bd;margin-top:8px;}
+  .hero{padding-top:64px;text-align:center;background:linear-gradient(180deg,#f7faff 0%,#fff 50%,#f9fbff 100%);}
+  .hero-inner{max-width:880px;margin:0 auto;}
+  .hero h1{font-size:clamp(46px,3vw,60px);max-width:880px;margin-left:auto;margin-right:auto;}
+  .hero .sub{max-width:700px;margin-left:auto;margin-right:auto;font-size:17px;}
+  .hero-cta{justify-content:center;margin:22px 0 18px;}
+  .proof-strip{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:16px auto 14px;}
+  .review-pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#4f647f;font-size:13px;font-weight:700;}
+  .trust-mini-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:6px auto 26px;}
+  .trust-chip{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(31,78,140,.12);border-radius:8px;padding:6px 10px;}
+  .hero-visual{max-width:1160px;margin:0 auto 30px;}
+  .hero-visual .ph{min-height:380px;border-radius:16px;box-shadow:0 22px 48px rgba(31,78,140,.12);}
+  .trusted-logos{max-width:1160px;margin:0 auto;}
+  .trusted-title{font-size:13px;font-weight:700;color:var(--ink);width:100%;text-align:center;margin-bottom:12px;}
+  .logorow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .logoph{height:46px;flex:0 0 130px;background:#f3f5f9;border:1px dashed #c2ccdb;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#9aa7bd;font-size:11px;font-weight:600;}
+
+  /* role tabs (the general-LP differentiator) */
+  .tabbar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 18px;}
+  .tab{padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;background:#fff;border:1px solid var(--line);cursor:pointer;color:var(--mid);}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .rolepanel{display:none;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
+  .rolepanel.active{display:grid;grid-template-columns:1.05fr .95fr;gap:0;}
+  .role-copy{padding:28px 30px;}
+  .role-copy h3{font-size:21px;margin-bottom:8px;}
+  .role-copy ul{list-style:none;padding:0;margin:14px 0 0;}
+  .role-copy li{padding:7px 0;font-size:15px;display:flex;gap:10px;}
+  .role-copy li:before{content:"✓";color:var(--green);font-weight:900;}
+  .role-quote{background:#f6f9ff;border-left:none;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;font-style:italic;color:var(--ink);font-size:16px;line-height:1.55;border-left:1px solid var(--line);}
+  .role-quote .attr{font-style:normal;font-weight:700;color:var(--mid);font-size:13px;margin-top:12px;}
+
+  /* industries */
+  .indgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;}
+  .ind{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fff;}
+  .ind h3{font-size:16px;margin-bottom:4px;}
+  .ind p{font-size:13.5px;color:var(--mid);margin:0;}
+  .ind .tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);}
+
+  /* team admin */
+  .checklist{list-style:none;padding:0;margin:14px 0 0;}
+  .checklist li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px;}
+  .checklist li:first-child{border-top:none;}
+  .checklist li:before{content:"✓";color:var(--green);font-weight:900;}
+  .pilot{display:flex;align-items:center;gap:14px;margin-top:8px;}
+  .pilot .box{flex:1;text-align:center;background:#fafbfd;border:1px solid var(--line);border-radius:12px;padding:16px;}
+  .pilot .box .n{font-size:26px;font-weight:900;color:var(--accent);}
+  .pilot .box .l{font-size:12.5px;color:var(--mid);}
+  .pilot .arrow{font-size:20px;color:var(--mid);}
+
+  /* integrations */
+  .applogos{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 0;}
+  .applogo{flex:0 0 auto;min-width:120px;height:48px;padding:0 18px;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#444;font-weight:700;font-size:14px;gap:8px;}
+  .honest{font-size:13px;color:#7a6a3a;background:#fdf8e9;border:1px solid #ece0b8;border-radius:10px;padding:12px 14px;margin-top:14px;}
+
+  /* security banner (reused from v6) */
+  .security-banner{border-radius:18px;padding:58px 42px;text-align:center;overflow:hidden;position:relative;background:linear-gradient(115deg,#e7f0ff 0%,#e7f0ff 47%,#c9dcf8 47%,#dce9fb 100%);}
+  .security-banner:before{content:"";position:absolute;inset:-20% 42% -20% auto;width:230px;background:rgba(255,255,255,.35);transform:skewX(-18deg);border-radius:60px;}
+  .security-banner > *{position:relative;z-index:1;}
+  .security-banner h2{font-size:34px;max-width:760px;margin:0 auto 14px;color:#142846;}
+  .security-banner p{max-width:740px;margin:0 auto 24px;color:#33445f;font-size:16px;}
+  .security-standards{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 auto 24px;color:#1F4E8C;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;}
+  .security-standards span{background:rgba(255,255,255,.58);border:1px solid rgba(31,78,140,.12);border-radius:999px;padding:5px 10px;}
+  .security-banner .btn{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+  /* pricing */
+  .devrow{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:14px;}
+  .d{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fafbfd;}
+  .d .ph{height:120px;margin-bottom:10px;}
+  .d .nm{font-weight:800;font-size:15px;}
+  .d .diff{font-size:13px;color:var(--accent);font-weight:600;margin-top:2px;}
+  .d .pr{font-size:13px;color:var(--mid);margin-top:4px;}
+  .pricewrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:18px;}
+  .calc{border:1px solid var(--line);border-radius:12px;padding:24px;background:#fff;}
+  .calc h3{margin-bottom:2px;}
+  .calc .sub{margin-bottom:18px;}
+  .ctrl{margin-bottom:16px;}
+  .ctrl label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px;}
+  .ctrl label span{color:var(--accent2);}
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  .seg{display:flex;gap:8px;margin-top:4px;}
+  .seg button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:13px;color:var(--mid);}
+  .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .total{border-top:1px dashed var(--line);margin-top:6px;padding-top:14px;}
+  .total .r{display:flex;justify-content:space-between;font-size:14px;color:var(--mid);padding:4px 0;}
+  .total .big{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;}
+  .total .big b{font-size:30px;font-weight:900;color:var(--ink);}
+  .teambar{border:1px solid var(--line);background:#fafbfd;border-radius:12px;padding:20px 22px;}
+  .team-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:700;}
+  .team-links a{color:var(--accent);text-decoration:none;border:1px solid rgba(31,78,140,.22);background:#fff;border-radius:999px;padding:7px 12px;}
+  .team-links a:hover{border-color:var(--accent);background:var(--accent-soft);}
+
+  /* faq */
+  .faq{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:10px;background:#fff;}
+
+  @media (max-width:900px){
+    .cols-2{grid-template-columns:1fr;gap:28px;}
+    .cols-3{grid-template-columns:1fr;}
+    .capgrid{grid-template-columns:repeat(2,1fr);}
+    .rolepanel.active{grid-template-columns:1fr;}
+    .role-quote{border-left:none;border-top:1px solid var(--line);}
+    .indgrid{grid-template-columns:1fr 1fr;}
+    .pricewrap{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .sec{padding:44px 24px;}
+    .nav > span:nth-child(2){display:none;}
+    .hero h1{font-size:36px;}
+    .devrow{grid-template-columns:1fr;}
+    .indgrid{grid-template-columns:1fr;}
+    .capgrid{grid-template-columns:1fr;}
+    .cta-row .btn{width:100%;}
+    .security-banner{padding:42px 24px;border-radius:14px;}
+    .security-banner h2{font-size:27px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="nav">
+    <span class="logo">PLAUD</span>
+    <span style="color:var(--mid);">Shop Devices · Membership · Business · Use Cases · Support</span>
+    <span class="row" style="gap:8px;">
+      <a class="btn sm ghost" href="https://www.plaud.ai/pages/contact-sales">Talk to sales</a>
+      <a class="btn sm" href="https://web.plaud.ai/?ref=nav">Sign up</a>
+    </span>
+  </div>
+
+  <!-- 1 · HERO (broad) -->
+  <section class="sec hero">
+    <div class="hero-inner">
+      <p class="kicker">Plaud for Teams</p>
+      <h1>Capture every conversation. In person, on the phone, on video.</h1>
+      <p class="sub">Plaud pairs a pocket-sized recorder with AI summaries, action items and searchable history — so your whole team keeps a record of every customer, client and field conversation, not just the ones on Zoom.</p>
+      <div class="row hero-cta">
+        <a class="btn primary" href="https://web.plaud.ai/?ref=general-hero">Sign up</a>
+        <a class="btn ghost" href="https://www.plaud.ai/pages/contact-sales">Buying for a team? Talk to sales</a>
+      </div>
+      <div class="proof-strip">
+        <a class="review-pill" href="https://apps.apple.com/us/app/plaud-ai-note-taker/id6450364080" target="_blank" rel="noopener">★ 4.9 App Store · 19K+ ratings</a>
+        <span class="pill" style="background:var(--green-soft);color:var(--green);margin:0;">★ 4.8 G2</span>
+        <span class="review-pill">2M+ professionals worldwide</span>
+      </div>
+      <div class="trust-mini-row" aria-label="Security and compliance">
+        <span class="trust-chip">SOC 2</span><span class="trust-chip">ISO 27001</span><span class="trust-chip">ISO 27701</span>
+        <span class="trust-chip">GDPR</span><span class="trust-chip">HIPAA</span><span class="trust-chip">EN 18031</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ph"><span><b>Hero image</b>Team using Plaud across in-person, phone and video — searchable workspace behind<br><code>official asset: plaud-for-teams-kv.webp</code></span></div>
+    </div>
+    <div class="trusted-logos">
+      <span class="trusted-title">Trusted by teams at</span>
+      <div class="logorow">
+        <div class="logoph">BCG</div><div class="logoph">Michelin</div><div class="logoph">Cornell</div>
+        <div class="logoph">NAVER</div><div class="logoph">NHS</div><div class="logoph">Würth</div>
+        <div class="logoph">KONAMI</div><div class="logoph">Singapore Gov</div>
+      </div>
+      <p class="note" style="text-align:center;margin-top:10px;">Reuse the v6 logo marquee component here.</p>
+    </div>
+  </section>
+
+  <!-- 2 · CAPTURE (hardware moat, generalized) -->
+  <section class="sec" style="background:#f6f9ff;">
+    <p class="kicker">The hardware advantage</p>
+    <h2>Most conversations don't happen on Zoom.</h2>
+    <p class="sub" style="max-width:660px;">Bot note-takers only join scheduled video calls. Plaud captures all the rest — hands-free, no bot, no link.</p>
+    <div class="capgrid">
+      <div class="captile"><div class="ph"><span><code>img: phone call</code></span></div><div class="lbl">Phone calls</div></div>
+      <div class="captile"><div class="ph"><span><code>img: wearable on the go</code></span></div><div class="lbl">On the go</div></div>
+      <div class="captile"><div class="ph"><span><code>img: in-person meeting</code></span></div><div class="lbl">In-person</div></div>
+      <div class="captile"><div class="ph"><span><code>img: online / video call</code></span></div><div class="lbl">Online</div></div>
+    </div>
+  </section>
+
+  <!-- 3 · CAPABILITIES -->
+  <section class="sec">
+    <p class="kicker">What your team gets</p>
+    <h2>From raw conversation to action — automatically.</h2>
+    <p class="sub" style="max-width:680px;">One workflow, the whole team. Capture, summarize, search and manage from one place.</p>
+    <div class="capgrid">
+      <div class="captile"><div class="ph" style="height:160px;"><span><code>img: transcript</code></span></div><div class="lbl">Accurate transcription</div><div class="desc">In-person, phone and video · speaker recognition · 100+ languages</div></div>
+      <div class="captile"><div class="ph" style="height:160px;"><span><code>img: summary + action items</code></span></div><div class="lbl">AI summaries & action items</div><div class="desc">Summaries, owners and next steps — no manual notes</div></div>
+      <div class="captile"><div class="ph" style="height:160px;"><span><code>img: search / Ask Plaud</code></span></div><div class="lbl">Searchable team history</div><div class="desc">Ask Plaud across every past conversation</div></div>
+      <div class="captile"><div class="ph" style="height:160px;"><span><code>img: admin console</code></span></div><div class="lbl">Team & device management</div><div class="desc">Seats, members, devices and billing in one console</div></div>
+    </div>
+  </section>
+
+  <!-- 4 · WHO IT'S FOR — ROLE TABS (general-LP differentiator) -->
+  <section class="sec" style="background:#f6f9ff;">
+    <p class="kicker">Built for the whole team</p>
+    <h2>Whatever your role, Plaud works for you.</h2>
+    <p class="sub" style="max-width:680px;">The same conversation engine, shaped to how each team actually works.</p>
+    <div class="tabbar" id="tabbar">
+      <button class="tab active" data-r="sales">Sales</button>
+      <button class="tab" data-r="it">IT & Admin</button>
+      <button class="tab" data-r="compliance">Compliance</button>
+      <button class="tab" data-r="dev">Developers</button>
+      <button class="tab" data-r="ic">Individual pros</button>
+    </div>
+
+    <div class="rolepanel active" data-r="sales">
+      <div class="role-copy">
+        <h3>Sales teams</h3>
+        <p class="sub">Capture every customer conversation — even on the road — and turn it into CRM-ready notes and coachable calls.</p>
+        <ul>
+          <li>Record on-site walkthroughs and field visits</li>
+          <li>CRM-ready notes (BANT, MEDDICC, custom templates)</li>
+          <li>Review real calls to coach reps</li>
+          <li>Move the whole team from individual to Team</li>
+        </ul>
+      </div>
+      <div class="role-quote">"We want a device our sales reps can use to record their walkthroughs with homeowners… and an owner can review the conversations."<span class="attr">— Construction · 31–50 employees</span></div>
+    </div>
+
+    <div class="rolepanel" data-r="it">
+      <div class="role-copy">
+        <h3>IT & Admin</h3>
+        <p class="sub">Roll out, manage and offboard the whole team — plus the devices — from one console.</p>
+        <ul>
+          <li>Centralized billing, invoicing & PO support</li>
+          <li>Invites, offboarding and user groups</li>
+          <li>Device lifecycle: assign & reassign</li>
+          <li>SSO and centralized admin control</li>
+        </ul>
+      </div>
+      <div class="role-quote">"Centralized billing, user management, device lifecycle management, streamlined purchasing, centralized IT admin control."<span class="attr">— AI/Tech · 31–50 employees</span></div>
+    </div>
+
+    <div class="rolepanel" data-r="compliance">
+      <div class="role-copy">
+        <h3>Compliance & regulated teams</h3>
+        <p class="sub">Clear the security review first. The controls and agreements regulated firms need before production use.</p>
+        <ul>
+          <li>HIPAA BAA available for healthcare</li>
+          <li>DPA built into Commercial Terms</li>
+          <li>Configurable data retention</li>
+          <li>EU / EEA data residency options</li>
+        </ul>
+      </div>
+      <div class="role-quote">"As a regulated firm we require an official, supported integration for production use."<span class="attr">— Financial Services · 31–50 employees</span></div>
+    </div>
+
+    <div class="rolepanel" data-r="dev">
+      <div class="role-copy">
+        <h3>Developers</h3>
+        <p class="sub">Bring Plaud meeting data into your own tools and AI workflows.</p>
+        <ul>
+          <li>API access to meeting data & event logs</li>
+          <li>Plaud MCP server for Claude / ChatGPT</li>
+          <li>Pipe transcripts into your task or CRM apps</li>
+          <li>Build on your team's conversation history</li>
+        </ul>
+      </div>
+      <div class="role-quote">"API access to integrate Plaud meeting data into their task management application."<span class="attr">— Other · 1–5 employees</span></div>
+    </div>
+
+    <div class="rolepanel" data-r="ic">
+      <div class="role-copy">
+        <h3>Individual professionals</h3>
+        <p class="sub">Physicians, advisers, brokers, agents and consultants — capture every client conversation hands-free.</p>
+        <ul>
+          <li>Record in-person and phone conversations</li>
+          <li>Instant summaries with next steps</li>
+          <li>Searchable personal history</li>
+          <li>Upgrade to a Team plan when you're ready</li>
+        </ul>
+      </div>
+      <div class="role-quote">"Accurate transcription for in-person, phone and virtual meetings, AI summaries with action items and owners, searchable meeting history."<span class="attr">— AI/Tech · 1–5 employees</span></div>
+    </div>
+  </section>
+
+  <!-- 5 · BY INDUSTRY -->
+  <section class="sec">
+    <p class="kicker">By industry</p>
+    <h2>Purpose-fit for client-facing work.</h2>
+    <div class="indgrid">
+      <div class="ind"><div class="tag">Financial Services</div><h3>Client meetings, on record</h3><p>Capture meetings and broker commentary into a searchable, compliant record.</p></div>
+      <div class="ind"><div class="tag">Construction & Trades</div><h3>On-site walkthroughs</h3><p>Record visits with homeowners; owners review and coach from real calls.</p></div>
+      <div class="ind"><div class="tag">Healthcare</div><h3>Less documentation load</h3><p>HIPAA/BAA-ready capture and summaries that protect clinicians' time.</p></div>
+      <div class="ind"><div class="tag">Real Estate</div><h3>Never lose a detail</h3><p>Keep every client detail between showings, calls and follow-ups.</p></div>
+      <div class="ind"><div class="tag">Consulting</div><h3>Structured client notes</h3><p>Turn every client session into clean notes and action items.</p></div>
+      <div class="ind"><div class="tag">AI & Tech</div><h3>Wire it into your stack</h3><p>Connect meeting data via API, MCP and your CRM of record.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 · PLAUD TEAM / ADMIN -->
+  <section class="sec" style="background:#f6f9ff;">
+    <div class="cols-2">
+      <div>
+        <p class="kicker">Plaud Team</p>
+        <h2>Roll it out without the headaches.</h2>
+        <p class="sub">Built for the people who deploy and pay for it — centralized control over seats, devices and billing.</p>
+        <ul class="checklist">
+          <li>Centralized billing, corporate invoicing & PO support</li>
+          <li>Volume discounts from 3 units (per model), up to 13% off</li>
+          <li>User invites, offboarding and groups</li>
+          <li>Device assignment & reassignment lifecycle</li>
+          <li>Consolidate individual plans into one Team workspace</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ph" style="min-height:180px;margin-bottom:14px;"><span><b>Admin console</b>Seats · devices · billing · data residency<br><code>img: plaud-team-admin.png</code></span></div>
+        <h3 style="margin:0 0 4px;">Start small, roll out when ready</h3>
+        <p class="sub" style="margin:0 0 10px;">Pilot with a few reps, prove it out, then expand on your timeline.</p>
+        <div class="pilot">
+          <div class="box"><div class="n">5</div><div class="l">devices · pilot</div></div>
+          <div class="arrow">→</div>
+          <div class="box"><div class="n">300+</div><div class="l">seats · rollout</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · INTEGRATIONS / CRM (honest) -->
+  <section class="sec">
+    <div class="cols-2">
+      <div>
+        <p class="kicker">Integrations</p>
+        <h2>Your conversations, in your stack.</h2>
+        <p class="sub">Export notes, push context into your AI tools, and connect downstream — so meeting outcomes land where work happens.</p>
+        <div class="applogos">
+          <span class="applogo">Ask Plaud</span>
+          <span class="applogo">MCP server</span>
+          <span class="applogo">Claude</span>
+          <span class="applogo">ChatGPT</span>
+          <span class="applogo">API</span>
+        </div>
+        <div class="honest"><b>Honest status:</b> Export notes and use the Plaud MCP server to bring context into Claude or ChatGPT today. Native CRM sync (Salesforce / HubSpot / Dynamics) is on the roadmap, not live yet.</div>
+      </div>
+      <div><div class="ph" style="min-height:300px;"><span><b>Post-call image</b>Summary flowing out to your stack<br><code>highlight: Ask Plaud / MCP / Claude / ChatGPT</code></span></div></div>
+    </div>
+  </section>
+
+  <!-- 8 · PROOF -->
+  <section class="sec" style="background:#f9fbff;">
+    <p class="kicker">Trusted by teams</p>
+    <h2>Backed by results.</h2>
+    <div class="proof-mini-stats">
+      <div class="proof-mini-stat"><b>200K+</b>sales reps use Plaud</div>
+      <div class="proof-mini-stat"><b>2M+</b>professionals worldwide</div>
+      <div class="proof-mini-stat"><b>4.9</b>App Store · 19K+ ratings</div>
+    </div>
+    <div class="cols-3" style="margin-top:18px;">
+      <div class="card"><div class="pad"><p class="kicker" style="margin-bottom:6px;">Financial Services</p><p class="sub" style="font-style:italic;color:var(--ink);">"Plaud allows our team to focus, speed up follow-up, close deals faster, and keep everybody aligned."</p><p class="note" style="font-weight:700;color:var(--mid);">Kevin Sterneckert, VP Strategic Alliances, RELEX</p></div></div>
+      <div class="card"><div class="pad"><p class="kicker" style="margin-bottom:6px;">Your industry</p><div class="ph" style="height:90px;"><span><code>industry quote slot</code></span></div><p class="note" style="margin-top:8px;">Swap in a real construction / healthcare quote as you collect them.</p></div></div>
+      <div class="card"><div class="pad"><p class="kicker" style="margin-bottom:6px;">Your industry</p><div class="ph" style="height:90px;"><span><code>industry quote slot</code></span></div><p class="note" style="margin-top:8px;">Add G2 / Capterra aggregate badges once available.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 9 · SECURITY (reused banner) -->
+  <section class="sec">
+    <div class="security-banner">
+      <p class="kicker">Security</p>
+      <h2>Trust and security for every conversation</h2>
+      <p>Enterprise-grade security, global compliance standards, and privacy controls help your team capture sensitive client and deal conversations with confidence.</p>
+      <div class="security-standards" aria-label="Standards">
+        <span>SOC 2</span><span>ISO 27001</span><span>ISO 27701</span><span>GDPR</span><span>HIPAA</span><span>EN 18031</span>
+      </div>
+      <a class="btn" href="https://www.plaud.ai/pages/trust">Learn more at Plaud Trust Center</a>
+    </div>
+  </section>
+
+  <!-- 10 · PRICING (devices + Team + calculator) -->
+  <section class="sec" style="background:#f6f9ff;" id="pricing">
+    <p class="kicker">Get started</p>
+    <h2>Pay for the seats you need, the devices you need.</h2>
+    <p class="sub" style="max-width:760px;">Software for everyone, devices only for the people who capture in the field. Any individual can start on their own; buying for a team? Add Plaud Team.</p>
+
+    <div class="devrow">
+      <div class="d"><div class="ph"><span><code>NotePro-2.png</code></span></div><div class="nm">Note Pro</div><div class="diff">For phone calls and large meetings</div><div class="pr">$189</div></div>
+      <div class="d"><div class="ph"><span><code>plaud-notepin-s.webp</code></span></div><div class="nm">NotePin S</div><div class="diff">For field and in-person sales</div><div class="pr">$179</div></div>
+    </div>
+
+    <div class="pricewrap">
+      <!-- calculator -->
+      <div class="calc">
+        <h3>Estimate your team plan</h3>
+        <div class="sub">Drag to estimate a rollout. Software figure is an illustrative placeholder — replace with live Plaud Team pricing.</div>
+        <div class="ctrl">
+          <label>Software seats <span id="seatsV">10</span></label>
+          <input type="range" id="seats" min="1" max="300" value="10">
+        </div>
+        <div class="ctrl">
+          <label>Devices (field reps) <span id="devV">4</span></label>
+          <input type="range" id="dev" min="0" max="150" value="4">
+        </div>
+        <div class="ctrl">
+          <label>Device model</label>
+          <div class="seg" id="modelseg">
+            <button data-p="179" class="on">NotePin S · $179</button>
+            <button data-p="189">Note Pro · $189</button>
+          </div>
+        </div>
+        <div class="total">
+          <div class="r"><span>Software (<span id="sCount">10</span> seats × <span id="sRate">$16</span>/mo)</span><span id="sSum">$160</span></div>
+          <div class="r"><span>Devices (<span id="dCount">4</span> × <span id="dRate">$179</span>)</span><span id="dSum">$716</span></div>
+          <div class="big"><span>Est. first-month total</span><b id="grand">$876</b></div>
+          <div class="big" style="margin-top:0;"><span style="font-size:13px;color:var(--mid);">then software / month</span><span id="mo" style="color:var(--mid);font-weight:700;">$160/mo</span></div>
+        </div>
+        <p class="note" style="margin-top:12px;">$16/seat is a placeholder for layout only — not Plaud's actual price.</p>
+      </div>
+      <!-- team / contact -->
+      <div>
+        <div class="teambar" style="margin-bottom:18px;">
+          <h3 style="margin:0 0 4px;">Buying for your team?</h3>
+          <p class="sub" style="margin:0;">Choose bulk device orders or annual Plaud Team pricing.</p>
+          <div class="team-links">
+            <a href="https://www.plaud.ai/pages/bulk-order">Bulk orders</a>
+            <a href="https://web.plaud.ai/member/workspace/plan?ref=pricing">Annual pricing</a>
+          </div>
+        </div>
+        <div class="teambar">
+          <h3 style="margin:0 0 4px;">50+ seats, or need a PO?</h3>
+          <p class="sub" style="margin:0;">Procurement, invoicing, tax-exempt purchasing and a guided rollout.</p>
+          <div class="cta-row" style="margin-top:12px;"><a class="btn ghost" href="https://www.plaud.ai/pages/contact-sales">Contact sales →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · FAQ -->
+  <section class="sec">
+    <h2 style="margin:0 0 14px;">FAQ</h2>
+    <div class="faq"><h3>Does every member need a device?</h3><p class="sub" style="margin:0;">No. A Team seat gives everyone the full software and shared workspace. Buy a device only for the people who capture in person or on the phone.</p></div>
+    <div class="faq"><h3>Can it capture phone calls and in-person, not just video?</h3><p class="sub" style="margin:0;">Yes. Plaud captures in-person conversations and phone calls, records locally, and syncs for AI processing after. No bot, no dial-in link.</p></div>
+    <div class="faq"><h3>Does it sync to our CRM?</h3><p class="sub" style="margin:0;">Today: export notes and use the Plaud MCP server to bring context into Claude or ChatGPT. Native CRM sync is on the roadmap, not live yet.</p></div>
+    <div class="faq"><h3>We're already on individual plans. Can we switch to Team?</h3><p class="sub" style="margin:0;">Buy Team seats and invite the team today. A feature to move members' existing personal recordings into the Team workspace is coming soon.</p></div>
+    <div class="faq"><h3>Can you sign a BAA or DPA?</h3><p class="sub" style="margin:0;">A DPA is built into our Commercial Terms of Service. A HIPAA BAA is available on request from support, backed by a HIPAA validation report.</p></div>
+    <div class="faq"><h3>Can we start with a pilot?</h3><p class="sub" style="margin:0;">Yes. Many teams start with a handful of devices, prove it out, then roll out across the wider team when ready.</p></div>
+  </section>
+
+  <!-- 12 · FINAL CTA -->
+  <section class="sec" style="border-bottom:none;text-align:center;">
+    <h2>Capture every conversation your team has.</h2>
+    <p class="sub" style="max-width:560px;margin:0 auto 8px;">Start in minutes, or talk to us about a larger rollout.</p>
+    <div class="cta-row section-cta">
+      <a class="btn primary" href="https://web.plaud.ai/?ref=general-footer">Sign up</a>
+      <a class="btn ghost" href="https://www.plaud.ai/pages/contact-sales">Talk to sales</a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // role tabs
+  document.getElementById('tabbar').addEventListener('click', e=>{
+    const btn = e.target.closest('.tab'); if(!btn) return;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    const r = btn.dataset.r;
+    document.querySelectorAll('.rolepanel').forEach(p=>p.classList.toggle('active', p.dataset.r===r));
+  });
+
+  // pricing calculator (illustrative software price)
+  const SEAT = 16; let devicePrice = 179;
+  const $ = id => document.getElementById(id);
+  const fmt = n => '$' + n.toLocaleString('en-US');
+  function recalc(){
+    const seats = +$('seats').value, devs = +$('dev').value;
+    const sSum = seats*SEAT, dSum = devs*devicePrice;
+    $('seatsV').textContent=seats; $('devV').textContent=devs;
+    $('sCount').textContent=seats; $('dCount').textContent=devs;
+    $('sRate').textContent='$'+SEAT; $('dRate').textContent=fmt(devicePrice);
+    $('sSum').textContent=fmt(sSum); $('dSum').textContent=fmt(dSum);
+    $('grand').textContent=fmt(sSum+dSum); $('mo').textContent=fmt(sSum)+'/mo';
+  }
+  $('seats').addEventListener('input', recalc);
+  $('dev').addEventListener('input', recalc);
+  document.getElementById('modelseg').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    devicePrice = +b.dataset.p;
+    document.querySelectorAll('#modelseg button').forEach(x=>x.classList.toggle('on', x===b));
+    recalc();
+  });
+  recalc();
+</script>
+</body>
+</html>

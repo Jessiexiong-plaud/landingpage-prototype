@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaud for Sales - v6</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --mid:#6b6b6b; --line:#dcdcdc; --box:#eef2f9; --boxd:#dcdcdc;
+    --accent:#1F4E8C; --accent2:#C8372D; --accent-soft:#E8F0FB; --bg:#fff;
+    --green:#1a7f4b; --green-soft:#e6f4ec;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#eef0f4;line-height:1.5;}
+  .page{max-width:1120px;margin:0 auto;background:var(--bg);}
+  .sec{padding:60px 60px;border-bottom:1px solid #eee;position:relative;}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 10px;}
+  h1{font-size:40px;line-height:1.1;margin:0 0 16px;letter-spacing:-.01em;}
+  h2{font-size:28px;margin:0 0 12px;letter-spacing:-.01em;}
+  h3{font-size:17px;margin:0 0 6px;}
+  p{margin:0 0 12px;}
+  .sub{color:var(--mid);font-size:15.5px;}
+  /* image placeholder */
+  .ph{background:repeating-linear-gradient(45deg,#eef2f9,#eef2f9 12px,#e7ecf5 12px,#e7ecf5 24px);border:1px dashed #b9c4d6;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:#5b6b86;font-size:12.5px;padding:14px;}
+  .ph b{display:block;color:#33445f;font-size:13px;margin-bottom:3px;}
+  .ph code{font-size:11px;color:#7a8aa3;}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 26px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:none;cursor:pointer;}
+  .btn.primary{background:var(--accent2);}
+  .btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent);}
+  .btn.sm{padding:8px 16px;font-size:13px;}
+  .btn.white{background:#fff;color:var(--accent);}
+  .btn.outline-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:0;background:#fff;overflow:hidden;}
+  .card .pad{padding:18px 20px;}
+  .card .ph{height:170px;border-radius:0;border:none;border-bottom:1px dashed #b9c4d6;}
+  .pill{display:inline-block;font-size:12.5px;background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:20px;font-weight:700;margin:0 6px 6px 0;}
+  .pill.green{background:var(--green-soft);color:var(--green);}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 60px;border-bottom:1px solid var(--line);font-size:13px;}
+  .logo{font-weight:800;letter-spacing:.04em;font-size:17px;color:var(--accent);}
+  .vsbox{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px;}
+  .vsbox .col{padding:24px;}
+  .vsbox .col.them{background:#f7f8fa;}
+  .vsbox .col.us{background:var(--accent-soft);}
+  .vsbox .divider{display:flex;align-items:center;justify-content:center;background:#eceff4;padding:0 14px;font-weight:900;font-size:14px;color:var(--mid);}
+  .vsbox p{margin:0 0 9px;font-size:15px;}
+  .check{color:var(--green);font-weight:800;}
+  .cross{color:var(--accent2);font-weight:800;}
+  /* interactive tour */
+  .tourwrap{margin-top:26px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(20,40,80,.12);}
+  .tourbar{background:#f2f4f8;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:8px;}
+  .tourbar .dot{width:11px;height:11px;border-radius:50%;}
+  .tourbar .url{flex:1;text-align:center;font-size:12px;color:var(--mid);background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 14px;max-width:380px;margin:0 auto;}
+  .tourtag{display:inline-block;background:var(--green);color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px;}
+  .toursteps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+  .toursteps .s{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fafbfd;}
+  .toursteps .s b{color:var(--accent);}
+  .media{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 6px;}
+  .wordmark{font-weight:800;color:#5b6b86;background:#f3f5f9;border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-size:14px;letter-spacing:.02em;}
+  .applogos{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 20px;}
+  .applogo{flex:1 1 120px;min-width:110px;height:54px;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#555;font-weight:700;font-size:13px;}
+  .quote-card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;}
+  .quote-card blockquote{margin:0 0 12px;font-size:15px;line-height:1.6;font-style:italic;}
+  .quote-card .attr{font-size:13px;font-weight:700;color:var(--mid);}
+  .trust-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;}
+  .trust-item{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;}
+  .trust-badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px;margin-bottom:9px;display:inline-block;}
+  .certs{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px;}
+  .cert{font-weight:800;color:#3a4a66;background:#eef2f9;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;}
+  .pricing-model{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px;}
+  .layer{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:#fff;position:relative;}
+  .layer.seat{border:2px solid var(--accent);background:var(--accent-soft);}
+  .layer .laynum{position:absolute;top:-12px;left:20px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:3px 13px;border-radius:20px;}
+  .layer.dev .laynum{background:var(--mid);}
+  .devrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;}
+  .devrow .d{flex:1 1 150px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafbfd;}
+  .devrow .d .ph{height:90px;margin-bottom:8px;}
+  .devrow .d .nm{font-weight:700;font-size:14px;}
+  .devrow .d .pr{font-size:13px;color:var(--mid);}
+  .seatchip{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:7px;background:#fff;border:1px solid var(--line);}
+  .seatchip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;}
+  .statline{display:flex;gap:44px;flex-wrap:wrap;margin-top:14px;}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;}
+  .calc-in label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;}
+  .calc-in label span{font-weight:400;color:var(--mid);font-size:12.5px;}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .stepper button{width:40px;height:42px;border:none;background:#f3f5f9;font-size:19px;font-weight:700;color:var(--accent);cursor:pointer;}
+  .stepper input{width:74px;height:42px;border:none;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font-size:16px;font-weight:700;}
+  .calc-out{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;}
+  .stat .n{font-size:30px;font-weight:900;color:var(--accent);}
+  .stat .l{font-size:13px;color:var(--mid);max-width:190px;margin-top:2px;}
+  .demobanner{background:var(--accent);color:#fff;border-radius:14px;padding:34px 38px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;}
+  .demobanner h2{margin:0;color:#fff;}
+  .demobanner p{margin:6px 0 0;color:rgba(255,255,255,.85);font-size:14.5px;}
+  .faq{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:10px;background:#fff;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="nav">
+    <span class="logo">PLAUD</span>
+    <span style="color:var(--mid);">Shop Devices · Membership · Business · Use Cases · Support</span>
+    <span class="row" style="gap:8px;">
+      <a class="btn sm" href="https://web.plaud.ai/?ref=nav">Sign Up</a>
+    </span>
+  </div>
+
+  <!-- 1 · HERO -->
+  <section class="sec" style="background:linear-gradient(160deg,#eef4ff,#fff 60%);">
+    <div class="cols-2">
+      <div>
+        <p class="kicker">Plaud for Sales</p>
+        <h1>AI Sales for the real world.</h1>
+        <p class="sub" style="font-size:17px;margin-bottom:24px;">Plaud captures the conversation, writes the summary and follow-up, and makes every call searchable for your team.</p>
+        <div class="row" style="margin-bottom:14px;">
+          <a class="btn primary" href="https://web.plaud.ai/?ref=sales-hero">Sign Up</a>
+        </div>
+        <p style="font-size:13px;color:var(--mid);margin:0 0 16px;">Free to start. Set up your team in minutes.</p>
+        <div>
+          <span class="pill green">★ 4.9 App Store · 16K ratings</span>
+          <span class="pill green">★ 4.6 G2</span>
+          <span class="pill">SOC 2 · GDPR · HIPAA</span>
+        </div>
+      </div>
+      <div>
+        <div class="ph" style="min-height:300px;border-radius:12px;">
+          <span><b>Hero image</b>Rep wearing NotePin S, present with a client in person<br><code>official asset: plaud-for-sales-kv.webp</code></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · WHY HARDWARE / NOT JUST ZOOM -->
+  <section class="sec" style="background:#f6f9ff;">
+    <p class="kicker">Your edge: a device, not just a bot</p>
+    <h2>Your best sales conversations don't happen on Zoom.</h2>
+    <p class="sub" style="max-width:780px;">Software-only tools are built for scheduled video calls. But deals also happen in person and over the phone. A dedicated Plaud device captures those too, hands-free, with no bot and nothing to set up.</p>
+    <div class="vsbox">
+      <div class="col them">
+        <p style="font-weight:800;margin-bottom:14px;color:var(--mid);">Software-only tools</p>
+        <p><span class="check">✓</span> Zoom / Teams / Meet calls</p>
+        <p><span class="cross">✗</span> Hands-free in-person capture</p>
+        <p><span class="cross">✗</span> Regular phone calls</p>
+        <p style="margin-top:14px;"><span class="cross">✗</span> Capturing without a bot or app open</p>
+      </div>
+      <div class="divider">VS</div>
+      <div class="col us">
+        <p style="font-weight:800;margin-bottom:14px;color:var(--accent);">Plaud (with a device)</p>
+        <p><span class="check">✓</span> Zoom / Teams / Meet calls</p>
+        <p><span class="check">✓</span> Hands-free in-person capture, with a wearable</p>
+        <p><span class="check">✓</span> Regular phone calls</p>
+        <p style="margin-top:14px;"><span class="check">✓</span> Works on its own, no bot or link</p>
+      </div>
+    </div>
+    <p class="sub" style="font-size:13px;margin-top:12px;">Hands-free in-person capture and phone-call recording come from Plaud's dedicated hardware, something a software-only app can't match.</p>
+  </section>
+
+  <!-- 3 · EXPERIENCE IT (interactive tour, to be built) -->
+  <section class="sec">
+    <p class="kicker">Try it yourself</p>
+    <h2>See Plaud work, before you sign up.</h2>
+    <p class="sub" style="max-width:760px;">Click through a live, interactive demo of Plaud. Record a conversation, watch the summary and follow-up appear, and search past calls. No account needed.</p>
+
+    <div class="toursteps">
+      <div class="s"><b>1. Capture</b><br><span class="sub" style="font-size:13.5px;">In the room or on a call, hands-free.</span></div>
+      <div class="s"><b>2. Summarize</b><br><span class="sub" style="font-size:13.5px;">BANT, MEDDICC, or your own template, filled in automatically.</span></div>
+      <div class="s"><b>3. Follow up &amp; search</b><br><span class="sub" style="font-size:13.5px;">Draft ready, every call searchable.</span></div>
+    </div>
+
+    <div class="tourwrap">
+      <div class="tourbar">
+        <span class="dot" style="background:#ff5f57;"></span><span class="dot" style="background:#febc2e;"></span><span class="dot" style="background:#28c840;"></span>
+        <span class="url">app.plaud.ai · interactive demo</span>
+      </div>
+      <div style="min-height:440px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#eef2f9,#eef2f9 14px,#e6ebf5 14px,#e6ebf5 28px);">
+        <div style="text-align:center;color:var(--mid);">
+          <span class="tourtag">Interactive tour · no signup needed</span>
+          <div style="font-weight:800;font-size:18px;margin-top:12px;color:var(--ink);">[ Interactive product tour goes here ]</div>
+          <div class="sub" style="font-size:13.5px;margin-top:6px;">Click-through demo: capture → summary → follow-up → search (built separately)</div>
+        </div>
+      </div>
+    </div>
+    <p class="sub" style="font-size:13px;margin-top:12px;">Like the conversation? <a href="https://web.plaud.ai/?ref=tour" style="color:var(--accent);font-weight:700;">Start free with your team →</a></p>
+  </section>
+
+  <!-- 4 · TEAM / ROLES -->
+  <section class="sec" style="background:#f9fbff;">
+    <p class="kicker">Built for your whole team</p>
+    <h2>Every conversation becomes intelligence the team can use.</h2>
+    <p class="sub" style="max-width:760px;margin-bottom:8px;">Plaud Team isn't a different product. It's the same AI, shared in one space, with the controls an admin needs.</p>
+    <div class="cols-3" style="margin-top:18px;">
+      <div class="card">
+        <div class="ph"><span><b>Shared library UI</b><code>asset: plaud-team-2.webp</code></span></div>
+        <div class="pad"><h3>Shared conversation library</h3><p class="sub">Every captured conversation lives in one space, searchable by the whole team. No knowledge stuck in one rep's head.</p></div>
+      </div>
+      <div class="card">
+        <div class="ph"><span><b>Ask Plaud / search UI</b><code>asset: plaud-team-ask-plaud-1.webp</code></span></div>
+        <div class="pad"><h3>Learn from your best calls</h3><p class="sub">Because every call is searchable, the team can revisit how the best deals were really handled and bring new reps up to speed faster.</p></div>
+      </div>
+      <div class="card">
+        <div class="ph"><span><b>Summary / template UI</b><code>asset: plaud-team-summaries-1.webp</code></span></div>
+        <div class="pad"><h3>Consistent notes</h3><p class="sub">Use the same summary templates across the team, so notes come out in one format that's ready to act on.</p></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;justify-content:space-between;">
+      <p class="sub" style="margin:0;max-width:620px;font-size:14px;">Plus the controls IT needs: data security &amp; residency, priority support, centralized billing, and user, seat &amp; device management.</p>
+      <a class="btn primary" href="https://web.plaud.ai/?ref=team">Start free with your team →</a>
+    </div>
+  </section>
+
+  <!-- 5 · INTEGRATIONS -->
+  <section class="sec">
+    <p class="kicker">Works with your stack</p>
+    <h2>Your notes flow into the tools your team already runs on.</h2>
+    <p class="sub" style="max-width:780px;">Plaud connects to 9,000+ apps through Zapier. When a summary is ready, push it to Notion, send the recap to Slack or Teams, drop action items into your task manager, or archive the transcript to your drive.</p>
+    <div class="applogos">
+      <div class="applogo">Zapier</div><div class="applogo">Notion</div><div class="applogo">Slack</div>
+      <div class="applogo">Teams</div><div class="applogo">OneNote</div><div class="applogo">Google Drive</div>
+      <div class="applogo">Claude / ChatGPT</div><div class="applogo">9,000+ more</div>
+    </div>
+    <div class="cols-3">
+      <div class="card"><div class="pad"><h3>Plaud MCP Server <span style="font-size:11px;color:var(--mid);">(Beta)</span></h3><p class="sub">Bring meeting insights straight into AI tools like Claude and ChatGPT.</p></div></div>
+      <div class="card"><div class="pad"><h3>Export in 27+ formats</h3><p class="sub">Take transcripts and summaries anywhere your team works.</p></div></div>
+      <div class="card"><div class="pad"><h3>CRM &amp; API</h3><p class="sub">Push notes to Salesforce and HubSpot via Zapier today; native sync is on the roadmap. Build with the Plaud API and SDK.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 6 · PROOF + SECURITY -->
+  <section class="sec" style="background:#f6f9ff;">
+    <p class="kicker">Trusted by sales teams</p>
+    <h2>Real teams, real outcomes, and security IT will approve.</h2>
+
+    <p class="sub" style="margin:14px 0 6px;font-weight:700;color:var(--ink);">As featured in</p>
+    <div class="media">
+      <span class="wordmark">Forbes</span><span class="wordmark">The Verge</span><span class="wordmark">WIRED</span>
+      <span class="wordmark">TechCrunch</span><span class="wordmark">ZDNET</span><span class="wordmark">TechRadar</span>
+    </div>
+
+    <div class="cols-3" style="margin:24px 0 8px;">
+      <div class="quote-card"><blockquote>"[Quote: in-person/field follow-up gap solved.]"</blockquote><p class="attr">[Name], VP of Sales · [Company]</p></div>
+      <div class="quote-card"><blockquote>"[Quote: present in the meeting, summary ready right after.]"</blockquote><p class="attr">[Name], Enterprise AE · [Company]</p></div>
+      <div class="quote-card"><blockquote>"[Quote: new reps ramp from real calls.]"</blockquote><p class="attr">[Name], Sales Manager · [Company]</p></div>
+    </div>
+    <p class="sub" style="font-size:12px;">Placeholder quotes. Replace with 3 named customer logos + real quotes before launch (audit Quick Win #5).</p>
+
+    <div class="trust-row" style="margin-top:18px;">
+      <div class="trust-item"><span class="trust-badge">Audited &amp; compliant</span><h3>Enterprise-grade security</h3><p class="sub" style="font-size:14px;">Regional data centers in the US, EU, Singapore, and Japan. DPA included in standard Team terms.</p></div>
+      <div class="trust-item"><span class="trust-badge">No AI training</span><h3>Your data stays yours</h3><p class="sub" style="font-size:14px;">Plaud and the LLMs it uses never train on your team's conversations, unless you opt in.</p></div>
+      <div class="trust-item"><span class="trust-badge">Priority support</span><h3>Help when it matters</h3><p class="sub" style="font-size:14px;">Priority email and chat support for team admins, not included in individual plans.</p></div>
+    </div>
+    <div class="certs">
+      <span class="cert">ISO 27001</span><span class="cert">ISO 27701</span><span class="cert">SOC 2</span><span class="cert">GDPR</span><span class="cert">HIPAA</span>
+    </div>
+  </section>
+
+  <!-- 7 · PRICING -->
+  <section class="sec" id="pricing">
+    <p class="kicker">Simple pricing</p>
+    <h2>Buy seats for everyone. Add devices where you need them.</h2>
+    <p class="sub" style="max-width:760px;">Seats and hardware are separate. Some of your team only needs the software; others need a device to capture in person or on the phone. Everyone collaborates in the same space.</p>
+
+    <div class="pricing-model">
+      <div class="layer seat">
+        <span class="laynum">Layer 1 · for everyone</span>
+        <h3>Team seats (software)</h3>
+        <p class="sub" style="margin-bottom:6px;">One seat per team member. Everyone gets the full AI and the shared team space, whether or not they use a device.</p>
+        <p style="font-weight:800;color:var(--accent);margin:0;font-size:18px;">$20 / user / mo <span style="font-size:12px;font-weight:400;color:var(--mid);">billed annually (launch offer, first year; then $25). Monthly $28, then $35. Offer ends Aug 31.</span></p>
+      </div>
+      <div class="layer dev">
+        <span class="laynum">Layer 2 · as needed</span>
+        <h3>Devices, one per rep</h3>
+        <p class="sub" style="margin-bottom:2px;">Give each rep the device that fits how they sell. Volume discounts start at 3 units and reach up to 13% off, applied automatically at checkout.</p>
+        <div class="devrow">
+          <div class="d"><div class="ph"><span><code>plaud-notepin-s.webp</code></span></div><div class="nm">NotePin S — $179</div><div class="pr">Wearable · hands-free</div></div>
+          <div class="d"><div class="ph"><span><code>NotePro-2.png</code></span></div><div class="nm">Note Pro — $189</div><div class="pr">Best audio · rooms &amp; groups</div></div>
+          <div class="d"><div class="ph"><span><code>plaud-note.webp</code></span></div><div class="nm">Note — $159</div><div class="pr">Versatile · calls &amp; meetings</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;"><div class="pad">
+      <p style="font-weight:700;margin:0 0 4px;">Estimate your team's cost</p>
+      <p class="sub" style="font-size:13px;margin:0 0 18px;">Seats for everyone, devices for whoever needs them. Bulk device discounts apply automatically.</p>
+      <div class="calc-grid">
+        <div class="calc-in">
+          <label>Team seats <span>· software, everyone</span></label>
+          <div class="stepper"><button type="button" onclick="bump('seats',-1)">−</button><input id="seats" type="number" min="0" value="10" oninput="calc()"><button type="button" onclick="bump('seats',1)">+</button></div>
+        </div>
+        <div class="calc-in">
+          <label>NotePin S <span>· $179, wearable</span></label>
+          <div class="stepper"><button type="button" onclick="bump('nps',-1)">−</button><input id="nps" type="number" min="0" value="6" oninput="calc()"><button type="button" onclick="bump('nps',1)">+</button></div>
+        </div>
+        <div class="calc-in">
+          <label>Note Pro <span>· $189, rooms</span></label>
+          <div class="stepper"><button type="button" onclick="bump('np',-1)">−</button><input id="np" type="number" min="0" value="0" oninput="calc()"><button type="button" onclick="bump('np',1)">+</button></div>
+        </div>
+        <div class="calc-in">
+          <label>Note <span>· $159, versatile</span></label>
+          <div class="stepper"><button type="button" onclick="bump('n',-1)">−</button><input id="n" type="number" min="0" value="0" oninput="calc()"><button type="button" onclick="bump('n',1)">+</button></div>
+        </div>
+      </div>
+      <div class="calc-out statline">
+        <div class="stat"><div class="n" id="o-soft">$2,400/yr</div><div class="l">Software · <span id="o-seats">10</span> seats × $20/mo (annual launch)</div></div>
+        <div class="stat"><div class="n" id="o-hard">$1,014</div><div class="l">Devices · one-time, bulk price applied</div></div>
+        <div class="stat"><div class="n" id="o-all">≈ $3,414</div><div class="l">All-in, year one</div></div>
+      </div>
+      <p class="sub" style="font-size:12px;margin:14px 0 0;">Estimate at the $20/user/mo annual launch price. Device discounts are per model (3-4 / 5-10 / 11-50 / 51-100 units) and apply at checkout; they don't combine across models.</p>
+    </div></div>
+
+    <div class="row" style="margin-top:20px;">
+      <a class="btn primary" href="https://web.plaud.ai/member/workspace/plan?ref=pricing">Set up team &amp; buy seats →</a>
+      <a class="btn ghost" href="https://web.plaud.ai/?ref=pricing">Start free</a>
+      <a class="btn ghost" href="/pages/roi-calculator" style="font-size:13px;padding:11px 16px;">Calculate your ROI</a>
+    </div>
+  </section>
+
+  <!-- 8 · CTA + FAQ -->
+  <section class="sec" style="border-bottom:none;">
+    <div class="demobanner">
+      <div>
+        <h2>Start today.</h2>
+        <p>Free to start. Set up your team in minutes, and add devices for the reps who meet clients in person.</p>
+      </div>
+      <div class="row">
+        <a class="btn white" href="https://web.plaud.ai/?ref=footer-cta">Start free →</a>
+        <a class="btn outline-white" href="#pricing">See pricing &amp; seats</a>
+      </div>
+    </div>
+
+    <h2 style="margin:36px 0 14px;">FAQ</h2>
+    <div class="faq"><h3>Does Plaud work offline / on phone calls?</h3><p class="sub" style="margin:0;">Yes. The device records locally and syncs for AI processing later. For phone calls, record with the device or in the app. No dial-in link or bot needed.</p></div>
+    <div class="faq"><h3>Does it support BANT / MEDDICC and our CRM?</h3><p class="sub" style="margin:0;">BANT and MEDDICC are built-in templates, and you can create your own. Export summaries to Salesforce or HubSpot via Zapier today; native CRM sync is on the roadmap.</p></div>
+    <div class="faq"><h3>What happens to a rep's data when they leave?</h3><p class="sub" style="margin:0;">Admins manage a departing rep's access and data through Plaud Team's secure offboarding.</p></div>
+  </section>
+
+</div>
+
+<script>
+  const SEAT_YR = 20 * 12; // $20/user/mo, annual launch price
+  const DEV = {
+    nps: { list:179, t:[[3,173.63],[5,169],[11,164],[51,159]] },
+    np:  { list:189, t:[[3,183.33],[5,179],[11,174],[51,169]] },
+    n:   { list:159, t:[[3,154.23],[5,149],[11,144],[51,139]] }
+  };
+  function unit(d,q){ let p=DEV[d].list; for(const [m,pr] of DEV[d].t){ if(q>=m) p=pr; } return p; }
+  function val(id){ return Math.max(0, parseInt(document.getElementById(id).value)||0); }
+  function bump(id,delta){ const el=document.getElementById(id); el.value=Math.max(0,(parseInt(el.value)||0)+delta); calc(); }
+  function money(x){ return '$'+Math.round(x).toLocaleString(); }
+  function calc(){
+    const seats=val('seats'), nps=val('nps'), np=val('np'), n=val('n');
+    const soft=seats*SEAT_YR;
+    const hard=nps*unit('nps',nps)+np*unit('np',np)+n*unit('n',n);
+    document.getElementById('o-soft').textContent=money(soft)+'/yr';
+    document.getElementById('o-seats').textContent=seats;
+    document.getElementById('o-hard').textContent=money(hard);
+    document.getElementById('o-all').textContent='≈ '+money(soft+hard);
+  }
+  calc();
+</script>
+</body>
+</html>
